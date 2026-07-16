@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// === KÉTNYELVŰ KEZELŐ RENDREHOZOTT DISPLAY TULAJDONSÁGOKKAL ===
+// === KÉTNYELVŰ KEZELŐ JAVÍTOTT DISPLAY TULAJDONSÁGOKKAL ===
 function setLanguage(lang) {
     const huElements = document.querySelectorAll('.lang-hu');
     const skElements = document.querySelectorAll('.lang-sk');
@@ -96,37 +96,42 @@ function setLanguage(lang) {
     const btnSk = document.getElementById('btn-sk');
 
     if (lang === 'hu') {
-        // Magyar elemek megjelenítése
+        // Magyar elemek kezelése
         huElements.forEach(el => {
-            // Megtartjuk az option elemek alapértelmezett viselkedését, a többit blokként kezeljük
             if (el.tagName.toLowerCase() === 'option') {
-                el.style.display = 'block';
+                el.style.setProperty('display', 'block', 'important');
+            } else if (el.classList.contains('btn-nav-cta')) {
+                el.style.setProperty('display', 'inline-block', 'important');
             } else {
-                el.style.display = '';
+                el.style.display = ''; // Visszaáll az alapértelmezett CSS-re
             }
         });
 
-        // Szlovák elemek elrejtése
-        skElements.forEach(el => el.style.display = 'none');
+        // Szlovák elemek teljes elrejtése
+        skElements.forEach(el => {
+            el.style.setProperty('display', 'none', 'important');
+        });
 
-        // Gombok aktív státusza
         if (btnHu) btnHu.classList.add('active');
         if (btnSk) btnSk.classList.remove('active');
         document.documentElement.lang = 'hu';
     } else {
-        // Magyar elemek elrejtése
-        huElements.forEach(el => el.style.display = 'none');
+        // Magyar elemek teljes elrejtése
+        huElements.forEach(el => {
+            el.style.setProperty('display', 'none', 'important');
+        });
 
-        // Szlovák elemek megjelenítése
+        // Szlovák elemek kezelése
         skElements.forEach(el => {
             if (el.tagName.toLowerCase() === 'option') {
-                el.style.display = 'block';
+                el.style.setProperty('display', 'block', 'important');
+            } else if (el.classList.contains('btn-nav-cta')) {
+                el.style.setProperty('display', 'inline-block', 'important');
             } else {
-                el.style.display = '';
+                el.style.display = ''; // Visszaáll az alapértelmezett CSS-re
             }
         });
 
-        // Gombok aktív státusza
         if (btnHu) btnHu.classList.remove('active');
         if (btnSk) btnSk.classList.add('active');
         document.documentElement.lang = 'sk';

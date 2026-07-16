@@ -1144,35 +1144,56 @@ footer p {
         transform: translateY(-9px) rotate(-45deg);
     }
 
-    /* Mobil navigációs panel */
+/* Mobil navigációs panel javítása */
     .nav-links {
         position: fixed;
         left: 0;
-        top: -100%;
+        top: -100vh; /* Teljesen kitoljuk a képernyő magasságán kívülre */
         display: flex;
         flex-direction: column;
-        gap: 1.5rem;
+        gap: 1rem;
         background-color: rgba(255, 255, 255, 0.98);
         width: 100%;
+        height: calc(100vh - 60px); /* Kitölti a maradék képernyőt */
+        overflow-y: auto; /* Ha sok a menüpont, görgethető lesz */
         text-align: center;
-        transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-        padding: 2rem 0;
+        padding: 2rem 1rem;
         z-index: 99;
     }
 
     .nav-links.active {
-        top: 60px;
+        top: 60px; /* Beúszik a fejléc alá */
     }
 
     .nav-links a {
-        font-size: 1.1rem;
-        font-weight: 500;
-        padding: 0.8rem 0;
+        font-size: 1.2rem;
+        font-weight: 600;
+        padding: 0.5rem 0;
         margin: 0;
         width: 100%;
-        transition: color 0.2s ease;
     }
+    
+    /* A jobb oldali műveletek konténere mobilon függőleges elrendezést kap */
+    .nav-right-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        width: 100%;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    /* A gombok ne nyúljanak el teljesen, ha nem szükséges */
+    .btn-nav-cta {
+        width: auto;
+        min-width: 200px;
+        text-align: center;
+    }
+}
 
     /* Biztosítjuk, hogy az aktív nyelvi elemek blokkként viselkedjenek, a rejtettek pedig tényleg elrejtve maradjanak */
     .nav-links a.lang-hu:not([style*="display: none"]),
