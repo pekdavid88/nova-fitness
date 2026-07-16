@@ -55,30 +55,39 @@
     </div> -->
 
     <!-- Navigáció -->
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo-area">
-                <img src="images/logo.png" alt="Nova Fitness Logo" class="nav-logo">
-            </a>
+<header class="navbar">
+    <div class="nav-container">
+        <!-- Logó -->
+        <a href="#" class="logo-area">
+            <img src="images/logo.png" alt="Nova Fitness Logo" class="nav-logo">
+        </a>
+        
+        <!-- Hamburger Gomb mobilos nézethez -->
+        <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
 
-            <nav class="nav-links">
-                <!-- Szolgáltatások (A miért választasz minket szekcióhoz vezet) -->
-                <a href="#USP" class="lang-hu">Szolgáltatások</a>
-                <a href="#USP" class="lang-sk" style="display:none;">Služby</a>
+        <!-- Navigációs Linkek és jobb oldali elemek közös konténere mobilon -->
+        <nav class="nav-links" id="nav-menu">
+            <!-- Szolgáltatások (A miért választasz minket szekcióhoz vezet) -->
+            <a href="#USP" class="lang-hu">Szolgáltatások</a>
+            <a href="#USP" class="lang-sk" style="display:none;">Služby</a>
 
-                <!-- Edzőink -->
-                <a href="#trainers" class="lang-hu">Edzőink</a>
-                <a href="#trainers" class="lang-sk" style="display:none;">Tréneri</a>
+            <!-- Edzőink -->
+            <a href="#trainers" class="lang-hu">Edzőink</a>
+            <a href="#trainers" class="lang-sk" style="display:none;">Tréneri</a>
 
-                <!-- Galéria -->
-                <a href="#gallery" class="lang-hu">Galéria</a>
-                <a href="#gallery" class="lang-sk" style="display:none;">Galéria</a>
+            <!-- Galéria -->
+            <a href="#gallery" class="lang-hu">Galéria</a>
+            <a href="#gallery" class="lang-sk" style="display:none;">Galéria</a>
 
-                <!-- Edzésprogramok -->
-                <a href="#programs" class="lang-hu">Edzésprogramok</a>
-                <a href="#programs" class="lang-sk" style="display:none;">Tréningové programy</a>
-            </nav>
+            <!-- Edzésprogramok -->
+            <a href="#programs" class="lang-hu">Edzésprogramok</a>
+            <a href="#programs" class="lang-sk" style="display:none;">Tréningové programy</a>
 
+            <!-- Mobilon ezek is a menü aljára kerülnek a szép elrendezésért -->
             <div class="nav-right-actions">
                 <div class="lang-switcher">
                     <button onclick="setLanguage('hu')" id="btn-hu" class="lang-btn active">HU</button>
@@ -88,11 +97,11 @@
                 <a href="#contact" class="btn btn-banner-cta btn-nav-cta lang-hu">Bérletvásárlás</a>
 
                 <!-- Szlovák verzió -->
-                <a href="#contact" class="btn btn-banner-cta btn-nav-cta lang-sk" style="display: none;">Objednať
-                    bérlet</a>
+                <a href="#contact" class="btn btn-banner-cta btn-nav-cta lang-sk" style="display: none;">Objednať bérlet</a>
             </div>
-        </div>
-    </header>
+        </nav>
+    </div>
+</header>
 
     <!-- Hero Szekció (Kép szerinti átlós vágással) -->
     <section class="hero">
