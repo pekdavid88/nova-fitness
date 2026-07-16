@@ -36,6 +36,15 @@ body {
     text-align: center;
 }
 
+/* Alapértelmezett nyelvi láthatóság az első betöltéskor (Magyar az aktív) */
+.lang-sk {
+    display: none !important;
+}
+
+.lang-hu {
+    /* Megtartja az alapértelmezett elrendezést (pl. blokk vagy inline-block) */
+}
+
 /* Felső információs sáv */
 .top-bar {
     display: none;
