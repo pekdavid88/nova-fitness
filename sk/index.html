@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Fitness | Fitness centrum Dunajská Streda</title>
+    <meta name="description"
+        content="Nova Fitness Dunajská Streda - Prémiové fitness centrum na Športovej ulici. Moderné stroje, profesionálne prostredie.">
+    <meta name="keywords"
+        content="Nova Fitness, fitness centrum Dunajská Streda, posilňovňa Dunajská Streda, cvičenie, fitness Dunajská Streda">
+
+    <!-- CSS Kapcsolat -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Hreflang Nyelvi SEO adatok -->
+    <link rel="alternate" hreflang="hu" href="https://www.novafitness.sk/" />
+    <link rel="alternate" hreflang="sk" href="https://www.novafitness.sk/sk/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.novafitness.sk/" />
+
+    <!-- SEO Strukturált Adatok -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ExerciseGym",
+      "name": "Nova Fitness",
+      "url": "https://www.novafitness.sk/sk/",
+      "image": [
+        "https://www.novafitness.sk/../images/hero-banner.jpg",
+        "https://www.novafitness.sk/../images/logo.png"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Športová 3344/28D",
+        "addressLocality": "Dunajská Streda",
+        "postalCode": "929 01",
+        "addressCountry": "SK"
+      },
+      "telephone": "+421948438343",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "164"
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Navigácia -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="../images/logo.png" alt="Nova Fitness logo" class="logo-img">
+                <!-- <span class="logo-nova">nova</span> <span class="logo-fitness">fitness</span> -->
+            </a>
+
+            <button class="hamburger" aria-label="Otvoriť menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                    <li><a href="#about">O NÁS</a></li>
+                    <li><a href="#szolgaltatasok">SLUŽBY</a></li>
+                    <li><a href="#team">TRÉNERI</a></li>
+                    <li><a href="#programs">ZÓNY</a></li>
+                    <li><a href="#pricing">CENNÍK</a></li>
+                    <li><a href="#gallery">GALÉRIA</a></li>
+                    <li><a href="#contact">KONTAKT</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <div class="lang-switcher">
+                        <a href="../index.html" class="lang-btn">HU</a>
+                        <a href="#" class="lang-btn active">SK</a>
+                    </div>
+                    <a href="#" class="btn-cta" onclick="openContactModal(event)">KÚPA PERMANENTKY</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Sekcia -->
+        <section class="hero">
+            <div class="hero-image-side">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-text-side">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="text-blue">DOSTAŇ SA</span>
+                        <span class="text-white">DO FORMY</span>
+                    </h1>
+                    <h2 class="hero-subtitle">BEZ KOMPROMISOV.</h2>
+                    <p class="hero-description">
+                        Tréningové plány na mieru a podporujúca komunita ťa čakajú v Dunajskej Strede.
+                    </p>
+                    <a href="#szolgaltatasok" class="btn-secondary">VIAC INFO</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+        <!-- --- O nás Sekcia --- -->
+<section id="about" class="about">
+    <div class="about-container animate-on-scroll">
+        <div class="about-grid">
+            <!-- Ľavá strana: Úvodný text -->
+            <div class="about-content">
+                <span class="about-sub">Kto sme?</span>
+                <h2 class="about-title">O nás</h2>
+                <p class="about-text">
+                    Cieľom Nova Fitness je poskytovať inšpiratívne a profesionálne prostredie pre všetkých, ktorí sú pripravení posunúť sa na vyššiu úroveň. V srdci Dunajskej Stredy ťa čakáme s moderným parkom strojov, tréningovými plánmi na mieru a odbornou podporou trénerov, aby si dosiahol svoje ciele bez kompromisov.
+                </p>
+                <p class="about-text">
+                    Veríme, že zmena sa začína jediným rozhodným krokom a skutočné, udržateľné výsledky prináša konzistentná práca a sila motivujúcej komunity. Pridaj sa k nám a poďme z teba vyťažiť maximum!
+                </p>
+            </div>
+            
+            <!-- Pravá strana: Vizuálne zvýraznenie / Argumenty -->
+            <div class="about-features">
+                <div class="about-badge">
+                    <span class="badge-num">01</span>
+                    <div class="badge-txt">
+                        <h3>Moderný Park Strojov</h3>
+                        <p>Stroje prémiovej kategórie pre maximálnu bezpečnosť a efektivitu.</p>
+                    </div>
+                </div>
+                <div class="about-badge">
+                    <span class="badge-num">02</span>
+                    <div class="badge-txt">
+                        <h3>Odborná Podpora</h3>
+                        <p>Individuálne vedenie, aby si z každého tréningu vyťažil maximum.</p>
+                    </div>
+                </div>
+                <div class="about-badge">
+                    <span class="badge-num">03</span>
+                    <div class="badge-txt">
+                        <h3>Motivujúca Komunita</h3>
+                        <p>Miesto, kde ťa energia ostatných posunie bližšie k tvojim cieľom.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+		
+		<!-- Prémiové Služby Sekcia -->
+        <section id="szolgaltatasok" class="services">
+            <div class="services-container animate-on-scroll">
+                <span class="services-sub">Prečo sme najlepší?</span>
+                <h2 class="services-title">Naše prémiové služby</h2>
+
+                <div class="services-grid">
+                    <!-- 1. Karta -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10h3.5v4H3zm14.5 0H21v4h-3.5zM6.5 12h11"/></svg>
+                        </div>
+                        <h3>MODERNÝ PARK STROJOV</h3>
+                        <p>Profesionálne zariadenia Hammer Strength & Life Fitness pre maximálnu biomechaniku.</p>
+                    </div>
+
+                    <!-- 2. Karta -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v5"/></svg>
+                        </div>
+                        <h3>KVALIFIKOVANÍ TRÉNERI</h3>
+                        <p>Naši skúsení a kvalifikovaní osobní tréneri ti pomôžu bezpečne dosiahnuť tvoje ciele.</p>
+                    </div>
+
+                    <!-- 3. Karta -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>POHODLIE A PARKOVANIE</h3>
+                        <p>Čaká na teba bezplatné parkovisko chránené rampou a priestranné, čisté, moderné šatne.</p>
+                    </div>
+
+                    <!-- 4. Karta -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>SKUPINOVÉ TRÉNINGY</h3>
+                        <p>Pestré rozvrhy s širokým výberom tréningov, vrátane Spinningu, TRX a Jogy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- --- Parallax CTA Sekcia --- -->
+		<section class="parallax-cta">
+		    <div class="parallax-overlay"></div>
+		    <div class="parallax-container">
+		        <h2 class="parallax-title">PREKROČ SVOJE HRANICE EŠTE DNES!</h2>
+		        <p class="parallax-text">Čakáme ťa v najmodernejšom prostredí a s tým najlepším tímom.</p>
+		        <a href="#contact" class="btn-secondary">Chcem sa pridať</a>
+		    </div>
+		</section>
+		
+		<!-- --- Tréneri Sekcia --- -->
+<section id="team" class="team">
+    <div class="team-container animate-on-scroll">
+        <span class="team-sub">Odbornosť a Motivácia</span>
+        <h2 class="team-title">Naši tréneri</h2>
+        
+        <div class="team-grid">
+            <!-- 1. Tréner Karta -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="../images/trainer1.jpg" alt="Kovács Dániel">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Hlavný tréner / Zakladateľ</span>
+                    <h3 class="trainer-name">Kovács Dániel</h3>
+                    <p class="trainer-bio">
+                        S viac ako 10-ročnými odbornými skúsenosťami a diplomom z telesnej výchovy pomáham svojim klientom pri udržateľnej zmene životného štýlu a rozvoji kondície.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Osobný tréning</span>
+                        <span class="trainer-tag">Silový trojboj</span>
+                        <span class="trainer-tag">Rehabilitácia</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Tréner Karta -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="../images/trainer2.jpg" alt="Szabó Petra">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Osobná trénerka / Dietetička</span>
+                    <h3 class="trainer-name">Szabó Petra</h3>
+                    <p class="trainer-bio">
+                        Kombináciou funkčného tréningu a stravovania na mieru ti pomôžem dosiahnuť špičkovú formu a získať späť energiu do každého dňa.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Funkčný tréning</span>
+                        <span class="trainer-tag">Formovanie postavy</span>
+                        <span class="trainer-tag">HIIT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Tréner Karta -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="../images/trainer3.jpg" alt="Nagy Márk">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Kondičný tréner</span>
+                    <h3 class="trainer-name">Nagy Márk</h3>
+                    <p class="trainer-bio">
+                        Na mocho intenzívnych hodinách Crossfitu a vzpierania sa okrem osvojenia správnej techniky zameriavame aj na prekonávanie mentálnych hraníc.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Crossfit</span>
+                        <span class="trainer-tag">Vzpieranie</span>
+                        <span class="trainer-tag">Kettlebell</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- --- Tréningové programy & Zóny Sekcia --- -->
+<section id="programs" class="programs">
+    <div class="programs-container animate-on-scroll">
+        <h2 class="programs-title">Tréningové programy & zóny</h2>
+        
+        <div class="programs-grid">
+            <!-- 1. Karta: Kardio Zóna -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="../images/cardio.jpg" width="640" height="427" alt="Kardio Zóna">
+                </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Kardio Zóna</h3>
+                    <p class="program-card-text">
+                        Bežecké pásy, bicykle a trenažéry schodov pre dosiahnutie dokonalej kondície.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. Karta: Silový trojboj & Kondícia -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="../images/ero.jpg" width="640" height="427" alt="Silový trojboj & Kondícia">
+                </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Silový trojboj & Kondícia</h3>
+                    <p class="program-card-text">
+                        Profesionálna zóna s voľnými váhami, olympijskými činkami a jednoručkami pre maximálnu silu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3. Karta: Funkčný tréning -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="../images/trx.jpg" width="640" height="427" alt="Funkčný tréning">
+                </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Funkčný tréning</h3>
+                    <p class="program-card-text">
+                        Vybavenie na cvičenie s vlastnou váhou, kettlebelly a TRX pre flexibilnú a atletickú postavu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- --- Vstupy & Permanentky Sekcia --- -->
+<section id="pricing" class="pricing">
+    <div class="pricing-container animate-on-scroll">
+        <span class="pricing-sub">Cenník a možnosti</span>
+        <h2 class="pricing-title">Vstupy & Permanentky</h2>
+        
+        <div class="pricing-grid">
+            
+            <!-- 1. Karta: Jednorazové vstupy -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3 class="pricing-card-title">Jednorazové vstupy</h3>
+                    <p class="pricing-card-desc">Pre príležitostné tréningy, bez záväzkov</p>
+                </div>
+                <ul class="pricing-list">
+                    <li class="pricing-item">
+                        <span class="pricing-name">Denný vstup</span>
+                        <span class="pricing-price">4,80€</span>
+                    </li>
+                    <li class="pricing-item">
+                        <span class="pricing-name">Študentský vstup</span>
+                        <span class="pricing-price">3,80€</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2. Karta: Kreditové permanentky -->
+            <div class="pricing-card highlighted">
+                <div class="pricing-card-header">
+                    <span class="badge-popular">Najobľúbenejšie</span>
+                    <h3 class="pricing-card-title">Kreditové permanentky</h3>
+                    <p class="pricing-card-desc">Flexibilné dobitie kreditu s extra zľavou</p>
+                </div>
+                <ul class="pricing-list">
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">45€ karta</span>
+                            <span class="pricing-note">z ceny denného vstupu</span>
+                        </div>
+                        <span class="pricing-discount">-5%</span>
+                    </li>
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">60€ karta</span>
+                            <span class="pricing-note">z ceny denného vstupu</span>
+                        </div>
+                        <span class="pricing-discount">-7%</span>
+                    </li>
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">100€ karta</span>
+                            <span class="pricing-note">z ceny denného vstupu</span>
+                        </div>
+                        <span class="pricing-discount">-10%</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3. Karta: Časová permanentka -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3 class="pricing-card-title">Časová permanentka</h3>
+                    <p class="pricing-card-desc">Pre pravidelný, neobmedzený tréning</p>
+                </div>
+                <ul class="pricing-list">
+                    <li class="pricing-item time-based">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">Mesačná permanentka</span>
+                            <span class="pricing-subtext">Platí 30 dní od zakúpenia</span>
+                        </div>
+                        <span class="pricing-price">55€</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+        <div class="gallery-header">
+            <span class="team-sub">Galéria</span>
+            <h2 class="team-title">Pozri sa k nám</h2>
+        </div>
+
+        <div class="gallery-grid animate-on-scroll">
+            <div class="gallery-item" data-index="0">
+                <img src="../images/IMG_0148.webp" width="1024" height="684" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="../images/IMG_0151.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="../images/IMG_0154.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="../images/IMG_0157.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="4">
+                <img src="../images/IMG_0160.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="5">
+                <img src="../images/IMG_0163.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="6">
+                <img src="../images/IMG_0172.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="7">
+                <img src="../images/IMG_0175.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="8">
+                <img src="../images/IMG_0178.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="9">
+                <img src="../images/IMG_0187.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="10">
+                <img src="../images/IMG_0184.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+            <div class="gallery-item" data-index="11">
+                <img src="../images/IMG_0193.webp" width="1024" height="683" alt="Nova fitness Dunajská Streda">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="galleryLightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-btn btn-close" id="closeLightbox">&times;</button>
+            <button class="lightbox-btn btn-prev" id="prevLightbox">&#10094;</button>
+            
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            
+            <button class="lightbox-btn btn-next" id="nextLightbox">&#10095;</button>
+        </div>
+    </div>
+    
+    <!-- --- Virtuálna Prehliadka Sekcia --- -->
+<section id="virtual-tour" class="virtual-tour">
+    <div class="tour-container animate-on-scroll">
+        <span class="tour-sub">Spoznaj naše fitness centrum zblízka</span>
+        <h2 class="tour-title">Virtuálna Prehliadka</h2>
+        
+        <div class="map-wrapper">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2667.632483849929!2d17.6184513!3d47.9942365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDfCsDU5JzM5LjMiTiAxN8KwMzcnMDYuNCJF!5e0!3m2!1shu!2ssk!4v1710000000000!5m2!1shu!2ssk"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- --- Kontakt Sekcia --- -->
+<section id="contact" class="contact">
+    <div class="contact-container animate-on-scroll">
+        <div class="contact-grid">
+            
+            <!-- Ľavá strana: Kontakty a Otváracie hodiny -->
+            <div class="contact-info">
+    <span class="contact-sub">Neváhajte nás kontaktovať</span>
+    <h2 class="contact-title">Kontakt</h2>
+    
+    <div class="contact-items">
+        <!-- Adresa -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Adresa</h3>
+                <p>Športová ulica 3344/28D, 929 01 Dunajská Streda</p>
+            </div>
+        </div>
+        
+        <!-- Telefón -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Telefón</h3>
+                <p><a href="tel:+4210948438343">+421 0948 438 343</a></p>
+            </div>
+        </div>
+        
+        <!-- E-mail -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>E-mail</h3>
+                <p><a href="mailto:info@novafitness.sk">info@novafitness.sk</a></p>
+            </div>
+        </div>
+        
+        <!-- Otváracie hodiny -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Otváracie hodiny</h3>
+                <p>Pondelok - Piatok: 06:00 - 21:00<br>Sobota - Nedeľa: 09:00 - 18:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+            
+            <!-- Pravá strana: Google Mapa -->
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2669.5668472087723!2d17.61992707617458!3d48.00275756053777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b77df854a6663%3A0xd6eec8a899c22254!2sNova%20Fitness!5e0!3m2!1shu!2ssk!4v1784578060044!5m2!1shu!2ssk"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- --- Pätička (Footer) Sekcia --- -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            
+            <!-- 1. Stĺpec: Brand a krátke predstavenie -->
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="../images/logo.png" alt="Nova Fitness logo" class="logo-img">
+                    <!-- <span class="logo-nova">nova</span><span class="logo-fitness">fitness</span> -->
+                </a>
+                <p class="footer-text">
+                    Inšpiratívne prostredie, prémiový park strojov a odborná podpora trénerov v srdci Dunajskej Stredy. Poďme z teba vyťažiť maximum!
+                </p>
+            </div>
+
+            <!-- 2. Stĺpec: Rýchle odkaz / Navigácia -->
+            <div class="footer-links">
+                <h3>Navigácia</h3>
+                <ul>
+                    <li><a href="#about">O NÁS</a></li>
+                    <li><a href="#szolgaltatasok">SLUŽBY</a></li>
+                    <li><a href="#team">TRÉNERI</a></li>
+                    <li><a href="#programs">ZÓNY</a></li>
+                    <li><a href="#pricing">CENNÍK</a></li>
+                    <li><a href="#gallery">GALÉRIA</a></li>
+                    <li><a href="#contact">KONTAKT</a></li>
+                </ul>
+            </div>
+
+            <!-- 3. Stĺpec: Sociálne siete -->
+            <div class="footer-social">
+                <h3>Sledujte nás</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                    <a href="#" class="social-icon" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Spodná lišta: Copyright -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Nova Fitness. Všetky práva vyhradené.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal a kapcsolatfelvételhez -->
+<div id="contactModal" class="custom-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-wrapper">
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Zatvoriť okno">&times;</button>
+        <div class="modal-header">
+            <h3>Napíšte nám</h3>
+            <p>Máte otázky? Zanechajte nám správu.</p>
+        </div>
+        <!-- Formspree űrlap AJAX kezeléssel -->
+        <form id="modalContactForm" action="https://formspree.io/f/IDE_ILLESZD_A_LINKET" method="POST" class="modal-form">
+            <div class="form-group">
+                <label for="modal-name">Meno a priezvisko</label>
+                <input type="text" id="modal-name" name="name" required placeholder="Ján Novák">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-phone">Telefónne číslo</label>
+                <input type="tel" id="modal-phone" name="phone" required placeholder="+421 900 000 000">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-email">E-mailová adresa</label>
+                <input type="email" id="modal-email" name="email" required placeholder="name@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-message">Správa</label>
+                <textarea id="modal-message" name="message" rows="4" required placeholder="Vaša správa..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">Odoslať správu</button>
+        </form>
+    </div>
+</div>
+
+<!-- Sikeres küldés Pop-up (Success Alert) -->
+<div id="successPopup" class="success-popup">
+    <div class="success-popup-content">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <div class="success-text">
+            <h4>Vaša správa bola prijatá!</h4>
+            <p>Náš zamestnanec vás bude čoskoro kontaktovať.</p>
+        </div>
+        <button class="success-close-btn" id="closeSuccessBtn">&times;</button>
+    </div>
+</div>
+
+<script src="../script.js"></script>
+</body>
+
+</html>

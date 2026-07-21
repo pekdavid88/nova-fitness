@@ -1,167 +1,226 @@
-/* ==========================================================
-   Nova Fitness – vanilla JS
-   - Gallery lightbox with keyboard + click nav
-   - Mobile hamburger menu
-   - Two-language switch (HU / SK)
-   - Purchase form: friendly success message
-   ========================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    const navLinks = document.querySelectorAll('.nav-links a');
 
-(function () {
-    "use strict";
+    // Hamburger menü nyitás / zárás kattintásra
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
 
-    /* -------- LANGUAGE SWITCH (globális, hogy a HTML onclick elérje) -------- */
-    function setLanguage(lang) {
-        const huElements = document.querySelectorAll(".lang-hu");
-        const skElements = document.querySelectorAll(".lang-sk");
-        const btnHu = document.getElementById("btn-hu");
-        const btnSk = document.getElementById("btn-sk");
+    // Menü bezárása, ha egy linkre kattintunk (mobilon hasznos)
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+    });
+});
 
-        function applyDisplay(el, show) {
-            if (!show) {
-                el.style.setProperty("display", "none", "important");
-                return;
-            }
-            const tag = el.tagName.toLowerCase();
-            if (tag === "option") {
-                el.style.setProperty("display", "block", "important");
-            } else if (tag === "a" || tag === "button" || el.classList.contains("btn")) {
-                el.style.setProperty("display", "inline-block", "important");
-            } else if (tag === "span") {
-                el.style.setProperty("display", "inline", "important");
-            } else {
-                el.style.setProperty("display", "block", "important");
-            }
-        }
 
-        huElements.forEach((el) => applyDisplay(el, lang === "hu"));
-        skElements.forEach((el) => applyDisplay(el, lang === "sk"));
+//Galéria
 
-        if (btnHu) btnHu.classList.toggle("active", lang === "hu");
-        if (btnSk) btnSk.classList.toggle("active", lang === "sk");
+const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('closeLightbox');
+        const prevBtn = document.getElementById('prevLightbox');
+        const nextBtn = document.getElementById('nextLightbox');
 
-        document.documentElement.lang = lang;
-
-        // Sync <select> to a visible option so display:none does not leave a hidden option selected
-        const select = document.getElementById("pass-type");
-        if (select) {
-            const currentValue = select.value;
-            const visibleOption = Array.from(select.options).find(
-                (o) => o.classList.contains("lang-" + lang) && o.value === currentValue,
-            );
-            if (visibleOption) {
-                select.value = visibleOption.value;
-            }
-        }
-
-        try {
-            localStorage.setItem("nova-lang", lang);
-        } catch (e) {
-            /* ignore */
-        }
-    }
-    window.setLanguage = setLanguage;
-
-    /* -------- DOM READY -------- */
-    document.addEventListener("DOMContentLoaded", () => {
-        /* GALLERY / LIGHTBOX */
-        const galleryItems = document.querySelectorAll(".gallery-item");
-        const modal = document.getElementById("gallery-modal");
-        const modalImg = document.getElementById("modal-img");
-        const closeBtn = document.querySelector(".close-modal");
-        const prevBtn = document.querySelector(".prev-btn");
-        const nextBtn = document.querySelector(".next-btn");
-
-        const imageSources = [];
+        // Összegyűjtjük a képek forrásait (src) egy tömbbe
+        const imagesSrcArray = Array.from(galleryItems).map(item => item.querySelector('img').src);
         let currentIndex = 0;
 
-        galleryItems.forEach((item, index) => {
-            const img = item.querySelector("img");
-            if (!img) return;
-            imageSources.push(img.src);
-            item.addEventListener("click", () => {
-                currentIndex = index;
-                openModal(img.src);
+        // Kép frissítése a Lightboxban animációs hatással
+        function updateLightboxImage(index) {
+            currentIndex = index;
+            lightboxImg.src = imagesSrcArray[currentIndex];
+        }
+
+        // Lapozás funkció végtelenítéssel
+        function showNextImage() {
+            // Ha az utolsó képen vagyunk, a következő a 0 (elölről kezdi)
+            let nextIndex = currentIndex + 1;
+            if (nextIndex >= imagesSrcArray.length) {
+                nextIndex = 0;
+            }
+            updateLightboxImage(nextIndex);
+        }
+
+        function showPrevImage() {
+            // Ha az első képen vagyunk, az előző az utolsó index lesz
+            let prevIndex = currentIndex - 1;
+            if (prevIndex < 0) {
+                prevIndex = imagesSrcArray.length - 1;
+            }
+            updateLightboxImage(prevIndex);
+        }
+
+        // Megnyitás események a rács elemeire
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const index = parseInt(item.getAttribute('data-index'));
+                updateLightboxImage(index);
+                lightbox.classList.add('active');
             });
         });
 
-        function openModal(src) {
-            if (!modal || !modalImg) return;
-            modalImg.src = src;
-            modal.classList.add("active");
-            document.body.style.overflow = "hidden";
-        }
-        function closeModal() {
-            if (!modal) return;
-            modal.classList.remove("active");
-            document.body.style.overflow = "";
-        }
-        function showNext() {
-            if (!imageSources.length || !modalImg) return;
-            currentIndex = (currentIndex + 1) % imageSources.length;
-            modalImg.src = imageSources[currentIndex];
-        }
-        function showPrev() {
-            if (!imageSources.length || !modalImg) return;
-            currentIndex = (currentIndex - 1 + imageSources.length) % imageSources.length;
-            modalImg.src = imageSources[currentIndex];
-        }
-
-        if (closeBtn) closeBtn.addEventListener("click", closeModal);
-        if (nextBtn) nextBtn.addEventListener("click", showNext);
-        if (prevBtn) prevBtn.addEventListener("click", showPrev);
-        if (modal) {
-            modal.addEventListener("click", (e) => {
-                if (e.target === modal) closeModal();
-            });
-        }
-        document.addEventListener("keydown", (e) => {
-            if (!modal || !modal.classList.contains("active")) return;
-            if (e.key === "Escape") closeModal();
-            if (e.key === "ArrowRight") showNext();
-            if (e.key === "ArrowLeft") showPrev();
+        // Navigációs gombok eseménykezelői
+        nextBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Megakadályozza, hogy a háttér kattintás bezárja
+            showNextImage();
         });
 
-        /* MOBIL HAMBURGER MENÜ */
-        const hamburger = document.getElementById("hamburger");
-        const navMenu = document.getElementById("nav-menu");
-        const navAnchors = document.querySelectorAll(".nav-links a");
+        prevBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showPrevImage();
+        });
 
-        if (hamburger && navMenu) {
-            hamburger.addEventListener("click", () => {
-                hamburger.classList.toggle("active");
-                navMenu.classList.toggle("active");
-            });
-            navAnchors.forEach((link) => {
-                link.addEventListener("click", () => {
-                    hamburger.classList.remove("active");
-                    navMenu.classList.remove("active");
+        // Kattintás magára a képre -> Lapozás előre
+        lightboxImg.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showNextImage();
+        });
+
+        // Bezárás gomb
+        closeBtn.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        // Bezárás a sötét háttérre kattintva
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        // Billentyűzet támogatás (Nyilak a lapozáshoz, ESC a bezáráshoz)
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            
+            if (e.key === 'ArrowRight') {
+                showNextImage();
+            } else if (e.key === 'ArrowLeft') {
+                showPrevImage();
+            } else if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+            }
+        });
+        
+// Előtűnő görgetés animáció
+
+document.addEventListener('DOMContentLoaded', () => {
+    const observerOptions = {
+        root: null,         // A böngésző ablakot veszi alapul
+        rootMargin: '0px 0px -80px 0px', // 80px-szel azelőtt triggerel, hogy az elem elérné a kijelző alját
+        threshold: 0.15     // Akkor indul, ha az elem 15%-a már látható
+    };
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Osztály hozzáadása, ami elindítja a CSS átmenetet
+                entry.target.classList.add('is-visible');
+                
+                // A kulcsfontosságú lépés: leállítjuk az elem figyelését,
+                // így az animáció soha többé nem resetelődik vagy ismétlődik meg.
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Megkeressük az összes animálandó elemet és rákötjük a figyelőt
+    const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+    elementsToAnimate.forEach(element => scrollObserver.observe(element));
+});
+
+//FOOTER
+
+// Az aktuális évszám automatikus generálása és frissítése a footerben
+document.addEventListener('DOMContentLoaded', () => {
+    const yearSpan = document.getElementById('current-year');
+    if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+    }
+});
+
+//ÜZENETKÜLDŐ ÜRLAP MODAL
+
+document.addEventListener("DOMContentLoaded", () => {
+    const modal = document.getElementById("contactModal");
+    const closeMbtn = document.getElementById("closeModalBtn");
+    const contactForm = document.getElementById("modalContactForm");
+    const successPopup = document.getElementById("successPopup");
+    const closeSbtn = document.getElementById("closeSuccessBtn");
+
+    // --- MODAL NYITÁSA ---
+    // Ezt a függvényt meghívhatod bármelyik gomb eseménykezelőjéből
+    window.openContactModal = function(e) {
+        if(e) e.preventDefault();
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden"; // Háttér görgetés letiltása
+    };
+
+    // --- MODAL ZÁRÁSA ---
+    function closeModal() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    closeMbtn.addEventListener("click", closeModal);
+    modal.querySelector(".modal-overlay").addEventListener("click", closeModal);
+
+    // --- FORMSPREE AJAX BEKÜLDÉS ÉS POP-UP ---
+    if (contactForm) {
+        contactForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const formSubmitBtn = contactForm.querySelector(".btn-submit");
+            const originalBtnText = formSubmitBtn.textContent;
+            
+            // Betöltési állapot visszajelzés a gombon
+            formSubmitBtn.textContent = "Odosiela sa...";
+            formSubmitBtn.disabled = true;
+
+            const data = new FormData(event.target);
+            
+            try {
+                const response = await fetch(event.target.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
                 });
-            });
-        }
 
-        /* FORM – barátságos visszajelzés */
-        const form = document.getElementById("purchase-form");
-        if (form) {
-            form.addEventListener("submit", (e) => {
-                e.preventDefault();
-                const lang = document.documentElement.lang === "sk" ? "sk" : "hu";
-                const msg =
-                    lang === "sk"
-                        ? "Ďakujeme! Vašu požiadavku sme prijali, čoskoro sa vám ozveme."
-                        : "Köszönjük! Igényedet fogadtuk, hamarosan felvesszük veled a kapcsolatot.";
-                alert(msg);
-                form.reset();
-            });
-        }
+                if (response.ok) {
+                    // Sikeres küldés esetén:
+                    contactForm.reset(); // Űrlap ürítése
+                    closeModal();        // Modal bezárása
+                    showSuccessPopup();  // Pop-up megjelenítése
+                } else {
+                    alert("Chyba pri odosielaní. Skúste to prosím neskôr.");
+                }
+            } catch (error) {
+                alert("Chyba siete. Skontrolujte pripojenie.");
+            } finally {
+                formSubmitBtn.textContent = originalBtnText;
+                formSubmitBtn.disabled = false;
+            }
+        });
+    }
 
-        /* ALAPÉRTELMEZETT NYELV */
-        let saved = "hu";
-        try {
-            const s = localStorage.getItem("nova-lang");
-            if (s === "sk" || s === "hu") saved = s;
-        } catch (e) {
-            /* ignore */
-        }
-        setLanguage(saved);
+    // --- SIKER POP-UP KEZELÉSE ---
+    function showSuccessPopup() {
+        successPopup.classList.add("show");
+        
+        // 6 másodperc után automatikusan eltűnik
+        setTimeout(() => {
+            successPopup.classList.remove("show");
+        }, 6000);
+    }
+
+    closeSbtn.addEventListener("click", () => {
+        successPopup.classList.remove("show");
     });
-})();
+});

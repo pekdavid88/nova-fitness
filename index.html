@@ -1,32 +1,49 @@
 <!DOCTYPE html>
 <html lang="hu">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nova Fitness | Edzőterem Dunaszerdahely - Fitness Dunajská Streda</title>
-    <meta name="description"
-        content="Nova Fitness Dunaszerdahely - Prémium edzőterem a Športová utcában. Modern gépek, profi környezet. / Moderné fitness centrum v Dunajskej Strede.">
-    <meta name="keywords"
-        content="Nova Fitness, edzőterem Dunaszerdahely, fitness centrum Dunajská Streda, posilňovňa, edzés, dunaszerdahelyi edzőterem">
+    
+    <!-- Elsődleges SEO Keresési Találatokhoz -->
+    <title>Nova Fitness | Edzőterem Dunaszerdahely - Prémium Fitness</title>
+    <meta name="description" content="Nova Fitness Dunaszerdahely – Prémium edzőterem a Športová utcában. Modern Hammer Strength & Life Fitness géppark, diplomás edzők és tiszta környezet vár.">
+    <meta name="keywords" content="Nova Fitness, edzőterem Dunaszerdahely, fitness terem Dunaszerdahely, posilňovňa Dunajská Streda, személyi edző Dunaszerdahely, edzés">
+    <meta name="robots" content="index, follow">
 
-    <!-- CSS Kapcsolat -->
+    <!-- Duplikált tartalom kiszűrése (Canonical) -->
+    <link rel="canonical" href="https://www.novafitness.sk/">
+
+    <!-- Hreflang Nyelvi SEO (Összekötés a szlovák verzióval) -->
+    <link rel="alternate" hreflang="hu" href="https://www.novafitness.sk/" />
+    <link rel="alternate" hreflang="sk" href="https://www.novafitness.sk/sk/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.novafitness.sk/" />
+
+    <!-- Open Graph / Facebook SEO (Megosztások optimalizálása) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.novafitness.sk/">
+    <meta property="og:title" content="Nova Fitness | Edzőterem Dunaszerdahely">
+    <meta property="og:description" content="Prémium edzőterem a Športová utcában. Modern gépek, profi környezet és diplomás személyi edzők.">
+    <meta property="og:image" content="https://www.novafitness.sk/images/hero-banner.jpg">
+
+    <!-- Stíluslap -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Google Fonts -->
+    
+    <!-- Google Fonts a modern és sportos megjelenésért -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap"
-        rel="stylesheet">
-
-    <!-- SEO Strukturált Adatok -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- SEO Strukturált Adatok (Local Business Schema) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ExerciseGym",
       "name": "Nova Fitness",
-      "image": ["hero-banner.jpg", "logo.png"],
+      "url": "https://www.novafitness.sk",
+      "image": [
+        "https://www.novafitness.sk/images/hero-banner.jpg",
+        "https://www.novafitness.sk/images/logo.png"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Športová 3344/28D",
@@ -34,7 +51,31 @@
         "postalCode": "929 01",
         "addressCountry": "SK"
       },
-      "telephone": "0948 438 343",
+      "telephone": "+421948438343",
+      "priceRange": "$$",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "06:00",
+          "closes": "21:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.8",
@@ -43,794 +84,631 @@
     }
     </script>
 </head>
-
 <body>
 
     <!-- Navigáció -->
-    <header class="navbar">
-        <div class="nav-container">
-            <!-- Logó -->
-            <a href="#" class="logo-area">
-                <img src="images/logo.png" alt="Nova Fitness Logo" class="nav-logo">
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="images/logo.png" alt="Nova Fitness logo" class="logo-img">
+                <!-- <span class="logo-nova">nova</span> <span class="logo-fitness">fitness</span> -->
             </a>
-            
-            <!-- Hamburger Gomb mobilos nézethez -->
-            <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
+
+            <button class="hamburger" aria-label="Menü megnyitása">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
 
-            <!-- Navigációs Linkek és jobb oldali elemek közös konténere mobilon -->
-            <nav class="nav-links" id="nav-menu">
-                <!-- Szolgáltatások (A miért választasz minket szekcióhoz vezet) -->
-                <a href="#USP" class="lang-hu">Szolgáltatások</a>
-                <a href="#USP" class="lang-sk" style="display:none;">Služby</a>
-
-                <!-- Edzőink -->
-                <a href="#trainers" class="lang-hu">Edzőink</a>
-                <a href="#trainers" class="lang-sk" style="display:none;">Tréneri</a>
-
-                <!-- Galéria -->
-                <a href="#gallery" class="lang-hu">Galéria</a>
-                <a href="#gallery" class="lang-sk" style="display:none;">Galéria</a>
-
-                <!-- Edzésprogramok -->
-                <a href="#programs" class="lang-hu">Edzésprogramok</a>
-                <a href="#programs" class="lang-sk" style="display:none;">Tréningové programy</a>
-
-                <!-- Mobilon ezek is a menü aljára kerülnek a szép elrendezésért -->
-                <div class="nav-right-actions">
+            <nav class="nav-menu">
+                <ul class="nav-links">
+                	<li><a href="#about">RÓLUNK</a></li>
+                    <li><a href="#szolgaltatasok">SZOLGÁLTATÁSOK</a></li>
+                    <li><a href="#team">EDZŐINK</a></li>
+                    <li><a href="#programs">ZÓNÁK</a></li>
+                    <li><a href="#pricing">ÁRAK</a></li>
+                    <li><a href="#gallery">GALÉRIA</a></li>
+                    <li><a href="#contact">KAPCSOLAT</a></li>
+                </ul>
+                
+                <div class="nav-actions">
                     <div class="lang-switcher">
-                        <button onclick="setLanguage('hu')" id="btn-hu" class="lang-btn active">HU</button>
-                        <button onclick="setLanguage('sk')" id="btn-sk" class="lang-btn">SK</button>
+                        <a href="#" class="lang-btn active">HU</a>
+                        <a href="sk/index.html" class="lang-btn">SK</a>
                     </div>
-                    <!-- Magyar verzió -->
-                    <a href="#contact" class="btn btn-banner-cta btn-nav-cta lang-hu">Bérletvásárlás</a>
-
-                    <!-- Szlovák verzió -->
-                    <a href="#contact" class="btn btn-banner-cta btn-nav-cta lang-sk" style="display: none;">Objednať bérlet</a>
+                    <a href="#" class="btn-cta" onclick="openContactModal(event)">BÉRLETVÁSÁRLÁS</a>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Hero Szekció (Kép szerinti átlós vágással) -->
-    <section class="hero">
-        <!-- Háttérkép konténer -->
-        <div class="hero-image-wrapper">
-            <img src="images/hero-bg.jpg" width="1920" height="1080" alt="Nova Fitness Banner" class="hero-bg-img">
-        </div>
-
-        <!-- Kék átlós dekorációs sáv -->
-        <div class="hero-diagonal-decor"></div>
-
-        <!-- Szöveges tartalom és gombok a jobb oldalon -->
-        <div class="hero-content">
-
-            <!-- === MAGYAR VERZIÓ === -->
-            <h1 class="lang-hu">
-                Hozd magad formába<br>
-                <span class="highlight-white">kompromisszumok nélkül.</span>
-            </h1>
-            <p class="hero-sub lang-hu">
-                Személyre szabott edzéstervek és egy támogató közösség vár Dunaszerdahelyen.
-            </p>
-
-            <!-- === SZLOVÁK VERZIÓ === -->
-            <h1 class="lang-sk" style="display:none;">
-                Dostaň sa do formy<br>
-                <span class="highlight-white">bez kompromisov.</span>
-            </h1>
-            <p class="hero-sub lang-sk" style="display:none;">
-                Čakajú ťa tréningové plány šité na mieru a podporujúca komunita v Dunajskej Strede.
-            </p>
-
-            <!-- === GOMBOK === -->
-            <div class="hero-buttons">
-                <!-- Magyar gomb -->
-                <a href="#about" class="btn btn-blue lang-hu">Továbbiak</a>
-                <!-- Szlovák gomb -->
-                <a href="#about" class="btn btn-blue lang-sk" style="display:none;">Viac informácií</a>
+    <main>
+        <!-- Hero Szekció -->
+        <section class="hero">
+            <div class="hero-image-side">
+                <!-- A háttérkép CSS-ből van megoldva, de a hangulati elem itt található -->
+                <div class="hero-overlay"></div>
             </div>
-
-        </div> <!-- .hero-content vége -->
-    </section> <!-- .hero szekció vége -->
-
-    <!-- USP Szekció -->
-    <section class="usp-section" id="USP">
-        <div class="container">
-            <!-- MAGYAR VERZIÓ -->
-            <div class="lang-hu">
-                <span class="section-tag text-center">Miért vagyunk a legjobbak?</span>
-                <h2 class="section-title text-center">Prémium Szolgáltatásaink</h2>
+            <div class="hero-text-side">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="text-blue">HOZD MAGAD</span>
+                        <span class="text-white">FORMÁBA</span>
+                    </h1>
+                    <h2 class="hero-subtitle">KOMPROMISSZUMOK NÉLKÜL.</h2>
+                    <p class="hero-description">
+                        Személyre szabott edzéstervek és egy támogató közösség vár Dunaszerdahelyen.
+                    </p>
+                    <a href="#szolgaltatasok" class="btn-secondary">TOVÁBBIAK</a>
+                </div>
             </div>
-
-            <!-- SLOVENSKÁ VERZIA -->
-            <div class="lang-sk" style="display: none;">
-                <span class="section-tag text-center">Prečo sme najlepší?</span>
-                <h2 class="section-title text-center">Naše prémiové služby</h2>
+        </section>
+    </main>
+    
+        <!-- --- Rólunk Szekció --- -->
+<section id="about" class="about">
+    <div class="about-container animate-on-scroll">
+        <div class="about-grid">
+            <!-- Bal oldal: A bemutatkozó szöveg -->
+            <div class="about-content">
+                <span class="about-sub">Kik vagyunk mi?</span>
+                <h2 class="about-title">Rólunk</h2>
+                <p class="about-text">
+                    A Nova Fitness célja, hogy inspiráló és professzionális környezetet biztosítson mindazoknak, akik készen állnak a szintlépésre. Dunaszerdahely szívében modern eszközparkkal, személyre szabott edzéstervekkel és szakértő edzői támogatással várunk, hogy kompromisszumok nélkül érhesd el a céljaidat.
+                </p>
+                <p class="about-text">
+                    Hiszünk abban, hogy a változás egyetlen határozott döntéssel kezdődik, a valódi, fenntartható eredményeket pedig a következetes munka és egy motiváló közösség ereje hozza meg. Csatlakozz hozzánk, és hozzuk ki belőled a maximumot!
+                </p>
             </div>
-
-            <div class="usp-grid">
-                <!-- USP 1: Géppark / Vybavenie -->
-                <div class="usp-card">
-                    <div class="usp-icon-wrapper">
-                        <!-- Modern Súlyzó/Edzőgép SVG ikon -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m6.5 6.5 11 11" />
-                            <path d="m21 21-1-1" />
-                            <path d="m3 3 1 1" />
-                            <path d="m18.5 5.5 1.5 1.5" />
-                            <path d="m5.5 18.5 1.5 1.5" />
-                            <path d="M8.5 4 4 8.5" />
-                            <path d="M20 15.5l-4.5 4.5" />
-                        </svg>
+            
+            <!-- Jobb oldal: Vizuális kiemelések / Érvek -->
+            <div class="about-features">
+                <div class="about-badge">
+                    <span class="badge-num">01</span>
+                    <div class="badge-txt">
+                        <h3>Modern Eszközpark</h3>
+                        <p>Prémium kategóriás gépek a maximális biztonságért és hatékonyságért.</p>
                     </div>
-                    <!-- Magyar tartalom -->
-                    <div class="lang-hu">
-                        <h3>Modern géppark</h3>
+                </div>
+                <div class="about-badge">
+                    <span class="badge-num">02</span>
+                    <div class="badge-txt">
+                        <h3>Szakértő Támogatás</h3>
+                        <p>Személyre szabott iránymutatás, hogy minden edzésből kihozd a maximumot.</p>
+                    </div>
+                </div>
+                <div class="about-badge">
+                    <span class="badge-num">03</span>
+                    <div class="badge-txt">
+                        <h3>Motiváló Közösség</h3>
+                        <p>Egy hely, ahol a csapattársak energiája téged is közelebb visz a céljaidhoz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+		
+		<!-- Prémium Szolgáltatások Szekció -->
+        <section id="szolgaltatasok" class="services">
+            <div class="services-container animate-on-scroll">
+                <span class="services-sub">Miért vagyunk a legjobbak?</span>
+                <h2 class="services-title">Prémium szolgáltatásaink</h2>
+
+                <div class="services-grid">
+                    <!-- 1. Kártya -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <!-- Súlyzó ikon -->
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5h11M6.5 17.5h11M3 10h3.5v4H3zm14.5 0H21v4h-3.5zM6.5 12h11"/></svg>
+                        </div>
+                        <h3>MODERN GÉPPARK</h3>
                         <p>Hammer Strength & Life Fitness professzionális berendezések a maximális biomechanikáért.</p>
                     </div>
-                    <!-- Slovenský obsah -->
-                    <div class="lang-sk" style="display: none;">
-                        <h3>Moderné vybavenie</h3>
-                        <p>Profesionálne stroje značiek Hammer Strength & Life Fitness pre maximálnu biomechaniku
-                            pohybu.</p>
-                    </div>
-                </div>
 
-                <!-- USP 2: Edzők / Tréneri -->
-                <div class="usp-card">
-                    <div class="usp-icon-wrapper">
-                        <!-- Diploma/Szakértelem SVG ikon -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
-                        </svg>
-                    </div>
-                    <!-- Magyar tartalom -->
-                    <div class="lang-hu">
-                        <h3>Diplomás edzők</h3>
+                    <!-- 2. Kártya -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <!-- Diploma ikon -->
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v5"/></svg>
+                        </div>
+                        <h3>DIPLOMÁS EDZŐK</h3>
                         <p>Tapasztalt, magasan képzett személyi edzőink segítenek a céljaid biztonságos elérésében.</p>
                     </div>
-                    <!-- Slovenský obsah -->
-                    <div class="lang-sk" style="display: none;">
-                        <h3>Kvalifikovaní tréneri</h3>
-                        <p>Skúsení, vysoko vzdelaní osobní tréneri vám pomôžu bezpečne dosiahnuť vaše ciele.</p>
-                    </div>
-                </div>
 
-                <!-- USP 3: Parkolás & Öltöző / Parkovanie & Šatne -->
-                <div class="usp-card">
-                    <div class="usp-icon-wrapper">
-                        <!-- Kulcs/Parkolás/Biztonság SVG ikon -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                        </svg>
-                    </div>
-                    <!-- Magyar tartalom -->
-                    <div class="lang-hu">
-                        <h3>Kényelem & Parkolás</h3>
+                    <!-- 3. Kártya -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <!-- Lakat ikon -->
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3>KÉNYELEM & PARKOLÁS</h3>
                         <p>Díjmentes, sorompóval védett parkoló és tágas, tiszta, modern öltözők várnak.</p>
                     </div>
-                    <!-- Slovenský obsah -->
-                    <div class="lang-sk" style="display: none;">
-                        <h3>Komfort & Parkovanie</h3>
-                        <p>Bezplatné parkovisko chránené rampou a priestranné, čisté, moderné šatne.</p>
-                    </div>
-                </div>
 
-                <!-- USP 4: Csoportos órák / Skupinové lekcie -->
-                <div class="usp-card">
-                    <div class="usp-icon-wrapper">
-                        <!-- Csoportos óra/Közösség SVG ikon -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                        </svg>
-                    </div>
-                    <!-- Magyar tartalom -->
-                    <div class="lang-hu">
-                        <h3>Csoportos órák</h3>
+                    <!-- 4. Kártya -->
+                    <div class="service-card">
+                        <div class="icon-wrapper">
+                            <!-- Csoport ikon -->
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>CSOPORTOS ÓRÁK</h3>
                         <p>Változatos órarend széles választékkal, többek között Spinning, TRX és Jóga edzésekkel.</p>
                     </div>
-                    <!-- Slovenský obsah -->
-                    <div class="lang-sk" style="display: none;">
-                        <h3>Skupinové lekcie</h3>
-                        <p>Pestrý rozvrh so širokým výberom vrátane hodín Spinningu, TRX a Jogy.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- --- Parallax CTA Szekció --- -->
+		<section class="parallax-cta">
+		    <div class="parallax-overlay"></div>
+		    <div class="parallax-container">
+		        <h2 class="parallax-title">LÉPJ TÚL A HATÁRAIDON MÉG MA!</h2>
+		        <p class="parallax-text">Várunk a legmodernebb környezetben és a legjobb csapattal.</p>
+		        <a href="#contact" class="btn-secondary">Csatlakozom</a>
+		    </div>
+		</section>
+		
+		<!-- --- Edzőink Szekció --- -->
+<section id="team" class="team">
+    <div class="team-container animate-on-scroll">
+        <span class="team-sub">Szakértelem és Motiváció</span>
+        <h2 class="team-title">Edzőink</h2>
+        
+        <div class="team-grid">
+            <!-- 1. Edző Kártya -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="images/trainer1.jpg" alt="Kovács Dániel">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Vezető Edző / Alapító</span>
+                    <h3 class="trainer-name">Kovács Dániel</h3>
+                    <p class="trainer-bio">
+                        Több mint 10 xp szakmai tapasztalattal és testnevelési diplomával segítem a vendégeimet a fenntartható életmódváltásban és az erőnlétfejlesztésben.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Személyi Edzés</span>
+                        <span class="trainer-tag">Erőemelés</span>
+                        <span class="trainer-tag">Rehabilitáció</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Edző Kártya -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="images/trainer2.jpg" alt="Szabó Petra">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Személyi Edző / Dietetikus</span>
+                    <h3 class="trainer-name">Szabó Petra</h3>
+                    <p class="trainer-bio">
+                        A funkcionális tréning és a személyre szabott táplálkozás kombinációjával segítek elérni a csúcsformádat és visszanyerni a mindennapi energiádat.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Funkcionális Tréning</span>
+                        <span class="trainer-tag">Alakformálás</span>
+                        <span class="trainer-tag">HIIT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Edző Kártya -->
+            <div class="trainer-card">
+                <div class="trainer-img-wrapper">
+                    <img src="images/trainer3.jpg" alt="Nagy Márk">
+                </div>
+                <div class="trainer-info">
+                    <span class="trainer-role">Erőnléti Edző</span>
+                    <h3 class="trainer-name">Nagy Márk</h3>
+                    <p class="trainer-bio">
+                        Az intenzív Crossfit és súlyemelő óráimon a helyes technika elsajátítása mellett a mentális korlátaid leküzdésére helyezzük a hangsúlyt.
+                    </p>
+                    <div class="trainer-tags">
+                        <span class="trainer-tag">Crossfit</span>
+                        <span class="trainer-tag">Súlyemelés</span>
+                        <span class="trainer-tag">Kettlebell</span>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Parallax Banner Szekció -->
-    <section class="parallax-banner">
-        <div class="parallax-overlay"></div>
-        <div class="container parallax-content">
-            <!-- Kétnyelvű tartalom -->
-            <div class="lang-hu">
-                <h2 class="parallax-title">Lépj túl a határaidon még ma!</h2>
-                <p class="parallax-text">Várunk a legmodernebb környezetben és a legjobb csapattal.</p>
-                <a href="#contact" class="btn btn-banner-cta">Csatlakozom</a>
-            </div>
-
-            <div class="lang-sk" style="display: none;">
-                <h2 class="parallax-title">Prekonaj svoje limity ešte dnes!</h2>
-                <p class="parallax-text">Čakáme ťa v najmodernejšom prostredí s najlepším tímom.</p>
-                <a href="#contact" class="btn btn-banner-cta">Pridať sa</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Edzők Szekció / Sekcia Tréneri -->
-    <section class="trainers-section" id="trainers">
-        <div class="container">
-            <!-- MAGYAR VERZIÓ -->
-            <div class="lang-hu">
-                <span class="section-tag text-center">Szakértelem & Motiváció</span>
-                <h2 class="section-title text-center">Professzionális Edzőink</h2>
-            </div>
-
-            <!-- SLOVENSKÁ VERZIA -->
-            <div class="lang-sk" style="display: none;">
-                <span class="section-tag text-center">Odbornosť & Motivácia</span>
-                <h2 class="section-title text-center">Naši profesionálni tréneri</h2>
-            </div>
-
-            <div class="trainers-grid">
-                <!-- 1. Edző / Tréner -->
-                <div class="trainer-card">
-                    <div class="trainer-img-holder">
-                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=800&q=80" alt="Kovács Dániel - Személyi edző / Osobný tréner">
-                    </div>
-                    <div class="trainer-info">
-                        <!-- Magyar tartalom -->
-                        <div class="lang-hu">
-                            <span class="trainer-role">Vezető edző / Alapító</span>
-                            <h3>Kovács Dániel</h3>
-                            <p class="trainer-bio">Több mint 10 év szakmai tapasztalattal és testnevelési diplomával
-                                segítem a vendégeimet a fenntartható életmódváltásban és az erőnlétfejlesztésben.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Személyi edzés</span>
-                                <span class="spec-tag">Erőemelés</span>
-                                <span class="spec-tag">Rehabilitáció</span>
-                            </div>
-                        </div>
-
-                        <!-- Slovenský obsah -->
-                        <div class="lang-sk" style="display: none;">
-                            <span class="trainer-role">Hlavný tréner / Zakladateľ</span>
-                            <h3>Kovács Dániel</h3>
-                            <p class="trainer-bio">S viac ako 10-ročnými skúsenosťami a diplomom v odbore telesnej
-                                výchovy pomáham svojim klientom dosiahnuť udržateľnú zmenu životného štýlu a rozvoj
-                                sily.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Osobný tréning</span>
-                                <span class="spec-tag">Silový trojboj</span>
-                                <span class="spec-tag">Rehabilitácia</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Edző / Tréner -->
-                <div class="trainer-card">
-                    <div class="trainer-img-holder">
-                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=800&q=80" alt="Szabó Petra - Csoportos edző / Skupinová trénerka">
-                    </div>
-                    <div class="trainer-info">
-                        <!-- Magyar tartalom -->
-                        <div class="lang-hu">
-                            <span class="trainer-role">Csoportos és személyi edző</span>
-                            <h3>Szabó Petra</h3>
-                            <p class="trainer-bio">A pörgős, energikus edzések híve vagyok. Célom, hogy minden órámon
-                                átlépd a saját határaidat, miközben a helyes végrehajtásra is maximálisan figyelünk.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Spinning</span>
-                                <span class="spec-tag">TRX</span>
-                                <span class="spec-tag">Alakformálás</span>
-                            </div>
-                        </div>
-
-                        <!-- Slovenský obsah -->
-                        <div class="lang-sk" style="display: none;">
-                            <span class="trainer-role">Skupinová a osobná trénerka</span>
-                            <h3>Szabó Petra</h3>
-                            <p class="trainer-bio">Som fanúšikom dynamických a energických tréningov. Mojím cieľom je,
-                                aby si na každej hodine prekonával svoje vlastné limity a zároveň kládol maximálny dôraz
-                                na správnu techniku.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Spinning</span>
-                                <span class="spec-tag">TRX</span>
-                                <span class="spec-tag">Formovanie postavy</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Edző / Tréner -->
-                <div class="trainer-card">
-                    <div class="trainer-img-holder">
-                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=800&q=80" alt="Németh Eszter - Jóga instruktor / Inštruktorka jogy">
-                    </div>
-                    <div class="trainer-info">
-                        <!-- Magyar tartalom -->
-                        <div class="lang-hu">
-                            <span class="trainer-role">Jóga és stretching instruktor</span>
-                            <h3>Németh Eszter</h3>
-                            <p class="trainer-bio">A test és a lélek egyensúlyára törekszem. Óráimon a mobilitás
-                                fejlesztése, a törzsizomzat erősítése és a stresszoldás áll a középpontban.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Hatha Jóga</span>
-                                <span class="spec-tag">Stretching</span>
-                                <span class="spec-tag">Gerenctréning</span>
-                            </div>
-                        </div>
-
-                        <!-- Slovenský obsah -->
-                        <div class="lang-sk" style="display: none;">
-                            <span class="trainer-role">Inštruktorka jogy a strečingu</span>
-                            <h3>Németh Eszter</h3>
-                            <p class="trainer-bio">Usilujem sa o rovnováhu tela a mysle. Moje lekcie sú zamerané na
-                                rozvoj mobility, posilnenie středu tela (core) a odbúravanie stresu.</p>
-                            <div class="trainer-specialties">
-                                <span class="spec-tag">Hatha Joga</span>
-                                <span class="spec-tag">Strečing</span>
-                                <span class="spec-tag">Zdravý chrbát</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Galéria Szekció -->
-    <section class="gallery-section" id="gallery">
-        <div class="container">
-            <span class="section-tag text-center">Életképek & Hangulat</span>
-            <h2 class="section-title text-center">Nézz be hozzánk</h2>
-
-            <div class="gallery-grid">
-                <!-- 1. Kép -->
-                <div class="gallery-item">
-                    <img src="images/interier-1.jpg" alt="Prémium géppark és edzőterem belső">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. Kép -->
-                <div class="gallery-item">
-                    <img src="images/interier-2.jpg" alt="Szabadkezes súlyok részleg">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Kép -->
-                <div class="gallery-item">
-                    <img src="images/interier-3.jpg" alt="Spinning és csoportos óra terem">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 4. Kép -->
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&q=80" alt="Személyi edzés közben">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Kép -->
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80" alt="Tágas, modern öltözők">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 6. Kép -->
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&q=80" alt="Kardió részleg kilátással">
-                    <div class="gallery-overlay">
-                        <div class="gallery-icon-box">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="11" cy="11" r="8"></circle>
-                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                <line x1="11" y1="8" x2="11" y2="14"></line>
-                                <line x1="8" y1="11" x2="14" y2="11"></line>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Lightbox (Galéria nézegető) -->
-    <div id="gallery-modal" class="modal">
-        <!-- Bezáró gomb -->
-        <span class="close-modal">&times;</span>
-
-        <!-- Lapozó gombok -->
-        <button class="modal-nav prev-btn">&#10094;</button>
-
-        <!-- Maga a megjelenő kép -->
-        <img class="modal-content" id="modal-img" src="" alt="Nagyított kép">
-
-        <button class="modal-nav next-btn">&#10095;</button>
     </div>
+</section>
 
-    <!-- Edzésprogramok szekció -->
-    <section id="programs" class="programs-section">
-        <div class="container text-center">
-            <h2 class="section-title lang-hu">EDZÉSPROGRAMOK & ZÓNÁK</h2>
-            <h2 class="section-title lang-sk" style="display:none;">TRÉNINGOVÉ PROGRAMY</h2>
-
-            <div class="programs-grid">
-
-                <!-- 1. Kártya -->
-                <div class="program-card">
-                    <div class="card-img-holder">
-                        <img src="images/cardio.jpg" alt="Cardio">
-                    </div>
-                    <div class="card-body">
-                        <h3 class="lang-hu">CARDIO ZÓNA</h3>
-                        <h3 class="lang-sk" style="display:none;">KARDIO ZÓNA</h3>
-                        <p class="lang-hu">Futópadok, kerékpárok és lépcsőzők a tökéletes állóképesség eléréséhez.</p>
-                        <p class="lang-sk" style="display:none;">Bežecké pásy, bicykle a schody pre dosiahnutie
-                            dokonalej kondície.</p>
-                    </div>
+<!-- --- Edzésprogramok & Zónák Szekció --- -->
+<section id="programs" class="programs">
+    <div class="programs-container animate-on-scroll">
+        <h2 class="programs-title">Edzésprogramok & zónák</h2>
+        
+        <div class="programs-grid">
+            <!-- 1. Kártya: Cardio Zóna -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="images/cardio.jpg" width="640" height="427" alt="Cardio Zóna">
                 </div>
-
-                <!-- 2. Kártya -->
-                <div class="program-card">
-                    <div class="card-img-holder">
-                        <img src="images/ero.jpg" alt="Súlyzós edzés">
-                    </div>
-                    <div class="card-body">
-                        <h3 class="lang-hu">ERŐEMELÉS & ERŐNLÉT</h3>
-                        <h3 class="lang-sk" style="display:none;">SILOVÝ TRÉNING</h3>
-                        <p class="lang-hu">Profi szabadsúlyos részleg olimpiai rudakkal, kézisúlyzókkal a maximális
-                            erőért.</p>
-                        <p class="lang-sk" style="display:none;">Profesionálna zóna s voľnými váhami a olympijskými
-                            činkami pre maximálnu silu.</p>
-                    </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Cardio Zóna</h3>
+                    <p class="program-card-text">
+                        Futópadok, kerékpárok és lépcsőzők a tökéletes állóképesség eléréséhez.
+                    </p>
                 </div>
+            </div>
 
-                <!-- 3. Kártya -->
-                <div class="program-card">
-                    <div class="card-img-holder">
-                        <img src="images/trx.jpg" alt="Funkcionális edzés">
-                    </div>
-                    <div class="card-body">
-                        <h3 class="lang-hu">FUNKCIONÁLIS EDZÉS</h3>
-                        <h3 class="lang-sk" style="display:none;">FUNKČNÝ TRÉNING</h3>
-                        <p class="lang-hu">Saját testsúlyos eszközök, kettlebellek és trx a rugalmas és atletikus
-                            fizikumért.</p>
-                        <p class="lang-sk" style="display:none;">Zariadenia na cvičenie s vlastnou váhou, kettlebelly a
-                            trx pre atletickú postavu.</p>
-                    </div>
+            <!-- 2. Kártya: Erőemelés & Erőnlét -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="images/ero.jpg" width="640" height="427" alt="Erőemelés & Erőnlét">
                 </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Erőemelés & Erőnlét</h3>
+                    <p class="program-card-text">
+                        Profi szabadsúlyos részleg olimpiai rudakkal, kézisúlyzókkal a maximális erőért.
+                    </p>
+                </div>
+            </div>
 
+            <!-- 3. Kártya: Funkcionális Edzés -->
+            <div class="program-card">
+                <div class="program-img-wrapper">
+                    <img src="images/trx.jpg" width="640" height="427" alt="Funkcionális Edzés">
+                </div>
+                <div class="program-info">
+                    <h3 class="program-card-title">Funkcionális Edzés</h3>
+                    <p class="program-card-text">
+                        Saját testsúlyos eszközök, kettlebellek és TRX a rugalmas és atletikus fizikumért.
+                    </p>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Árak és Bérletek Szekció -->
-    <section class="pricing-section" id="pricing">
-        <div class="container">
-            <div class="lang-hu">
-                <span class="section-tag text-center">Árlista & Konstrukciók</span>
-                <h2 class="section-title text-center">Bérleteink és Áraink</h2>
-            </div>
-            <div class="lang-sk" style="display: none;">
-                <span class="section-tag text-center">Cenník & Konštrukcie</span>
-                <h2 class="section-title text-center">Naše permanentky a ceny</h2>
-            </div>
-
-            <div class="pricing-grid">
-
-                <!-- 1. Kategória: Egyszeri belépők -->
-                <div class="pricing-category">
-                    <div class="category-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3" />
-                        </svg>
-                        <h3 class="lang-hu">Egyszeri belépők</h3>
-                        <h3 class="lang-sk" style="display: none;">Jednorazové vstupy</h3>
-                    </div>
-                    <ul class="price-list">
-                        <li>
-                            <span class="price-name"><span class="lang-hu">Napi belépő</span><span class="lang-sk"
-                                    style="display: none;">Jednorazový vstup</span></span>
-                            <span class="price-value">8 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">Diák / Nyugdíjas belépő</span><span
-                                    class="lang-sk" style="display: none;">Zľavnený vstup (Študent/Senior)</span></span>
-                            <span class="price-value">6 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">Csoportos óra (1 alkalom)</span><span
-                                    class="lang-sk" style="display: none;">Skupinová lekcia (1 vstup)</span></span>
-                            <span class="price-value">10 €</span>
-                        </li>
-                    </ul>
+<!-- --- Belépők & Bérletek Szekció --- -->
+<section id="pricing" class="pricing">
+    <div class="pricing-container animate-on-scroll">
+        <span class="pricing-sub">Árak és konstrukciók</span>
+        <h2 class="pricing-title">Belépők & Bérletek</h2>
+        
+        <div class="pricing-grid">
+            
+            <!-- 1. Kártya: Egyszeri belépők -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3 class="pricing-card-title">Egyszeri belépők</h3>
+                    <p class="pricing-card-desc">Alkalmi edzésekhez, elköteleződés nélkül</p>
                 </div>
-
-                <!-- 2. Kategória: Időalapú bérletek -->
-                <div class="pricing-category featured">
-                    <div class="category-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                            <line x1="16" y1="2" x2="16" y2="6" />
-                            <line x1="8" y1="2" x2="8" y2="6" />
-                            <line x1="3" y1="10" x2="21" y2="10" />
-                        </svg>
-                        <h3 class="lang-hu">Időalapú bérletek</h3>
-                        <h3 class="lang-sk" style="display: none;">Časové permanentky</h3>
-                    </div>
-                    <ul class="price-list">
-                        <li>
-                            <span class="price-name"><span class="lang-hu">1 havi korlátlan bérlet</span><span
-                                    class="lang-sk" style="display: none;">1-mesačná neobmedzená</span></span>
-                            <span class="price-value">55 €</span>
-                        </li>
-                        <li class="best-value">
-                            <span class="price-name"><span class="lang-hu">3 havi bérlet</span><span class="lang-sk"
-                                    style="display: none;">3-mesačná permanentka</span></span>
-                            <span class="price-value">145 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">6 havi bérlet</span><span class="lang-sk"
-                                    style="display: none;">6-mesačná permanentka</span></span>
-                            <span class="price-value">270 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">Éves bérlet (korlátlan)</span><span
-                                    class="lang-sk" style="display: none;">Ročná permanentka (neobmedzená)</span></span>
-                            <span class="price-value">499 €</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- 3. Kategória: Alkalmas bérletek & Extra -->
-                <div class="pricing-category">
-                    <div class="category-header">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                            <polyline points="14 2 14 8 20 8" />
-                            <line x1="16" y1="13" x2="8" y2="13" />
-                            <line x1="16" y1="17" x2="8" y2="17" />
-                            <polyline points="10 9 9 9 8 9" />
-                        </svg>
-                        <h3 class="lang-hu">Alkalmas & Speciális</h3>
-                        <h3 class="lang-sk" style="display: none;">Vstupové & Špeciálne</h3>
-                    </div>
-                    <ul class="price-list">
-                        <li>
-                            <span class="price-name"><span class="lang-hu">10 alkalmas bérlet (3 hónapig)</span><span
-                                    class="lang-sk" style="display: none;">10 vstupová permanentka (3
-                                    mes.)</span></span>
-                            <span class="price-value">70 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">20 alkalmas bérlet (6 hónapig)</span><span
-                                    class="lang-sk" style="display: none;">20 vstupová permanentka (6
-                                    mes.)</span></span>
-                            <span class="price-value">130 €</span>
-                        </li>
-                        <li>
-                            <span class="price-name"><span class="lang-hu">Személyi edzés (1 alkalom)</span><span
-                                    class="lang-sk" style="display: none;">Osobný tréning (1 vstup)</span></span>
-                            <span class="price-value">25 € + belépő</span>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <!-- CTA Gomb -->
-            <div class="pricing-cta text-center">
-                <a href="#contact" class="btn btn-banner-cta lang-hu">Bérletet vásárolok</a>
-                <a href="#contact" class="btn btn-banner-cta lang-sk" style="display: none;">Kúpiť permanentku</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bérletvásárlás / Rezervácia permanentky -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <div class="contact-card">
-                <!-- Kétnyelvű Fejléc -->
-                <div class="contact-header text-center">
-                    <div class="lang-hu">
-                        <span class="section-tag">Kapcsolat</span>
-                        <h2 class="section-title">Bérlet Igénylése</h2>
-                        <p class="section-subtitle">Küldd el az igényedet, és munkatársunk hamarosan felveszi veled a
-                            kapcsolatot a részletekkel!</p>
-                    </div>
-                    <div class="lang-sk" style="display: none;">
-                        <span class="section-tag">Kontakt</span>
-                        <h2 class="section-title">Objednávka permanentky</h2>
-                        <p class="section-subtitle">Odošlite svoju požiadavku a náš personál vás bude čoskoro
-                            kontaktovať s podrobnosťami!</p>
-                    </div>
-                </div>
-
-                <!-- Form -->
-                <form id="purchase-form" class="purchase-form">
-
-                    <!-- NÉV / MENO -->
-                    <div class="form-group">
-                        <label for="client-name">
-                            <span class="lang-hu">Teljes név *</span>
-                            <span class="lang-sk" style="display: none;">Celé meno *</span>
-                        </label>
-                        <input type="text" id="client-name" name="name" required placeholder="Minta János / Ján Vzorka">
-                    </div>
-
-                    <div class="form-row">
-                        <!-- EMAIL -->
-                        <div class="form-group">
-                            <label for="client-email">
-                                <span class="lang-hu">E-mail cím *</span>
-                                <span class="lang-sk" style="display: none;">E-mailová adresa *</span>
-                            </label>
-                            <input type="email" id="client-email" name="email" required placeholder="pelda@email.com">
-                        </div>
-
-                        <!-- TELEFON / TELEFÓN -->
-                        <div class="form-group">
-                            <label for="client-phone">
-                                <span class="lang-hu">Telefonszám *</span>
-                                <span class="lang-sk" style="display: none;">Telefónne číslo *</span>
-                            </label>
-                            <input type="tel" id="client-phone" name="phone" required
-                                placeholder="+36 30 123 4567 / +421 905 123 456">
-                        </div>
-                    </div>
-
-                    <!-- BÉRLET VÁLASZTÁS / VÝBER PERMANENTKY -->
-                    <div class="form-group">
-                        <label for="pass-type">
-                            <span class="lang-hu">Kiválasztott bérlet vagy belépő</span>
-                            <span class="lang-sk" style="display: none;">Vybraná permanentka alebo vstup</span>
-                        </label>
-                        <select id="pass-type" name="pass_type">
-                            <!-- HU Opciók -->
-                            <option value="1-month" class="lang-hu">1 havi korlátlan bérlet — 55 €</option>
-                            <option value="3-month" class="lang-hu" selected>3 havi bérlet — 145 € (Legjobb érték)</option>
-                            <option value="6-month" class="lang-hu">6 havi bérlet — 270 €</option>
-                            <option value="12-month" class="lang-hu">Éves bérlet — 499 €</option>
-                            <option value="10-passes" class="lang-hu">10 alkalmas bérlet — 70 €</option>
-                            <option value="20-passes" class="lang-hu">20 alkalmas bérlet — 130 €</option>
-                            <option value="daily" class="lang-hu">Napi belépő — 8 €</option>
-
-                            <!-- SK Opciók -->
-                            <option value="1-month" class="lang-sk" style="display: none;">1-mesačná neobmedzená — 55 €</option>
-                            <option value="3-month" class="lang-sk" style="display: none;" selected>3-mesačná permanentka — 145 € (Najlepšia ponuka)</option>
-                            <option value="6-month" class="lang-sk" style="display: none;">6-mesačná permanentka — 270 €</option>
-                            <option value="12-month" class="lang-sk" style="display: none;">Ročná permanentka — 499 €</option>
-                            <option value="10-passes" class="lang-sk" style="display: none;">10 vstupová permanentka — 70 €</option>
-                            <option value="20-passes" class="lang-sk" style="display: none;">20 vstupová permanentka — 130 €</option>
-                            <option value="daily" class="lang-sk" style="display: none;">Jednorazový vstup — 8 €</option>
-                        </select>
-                    </div>
-
-                    <!-- ELKÜLDÉS GOMB / ODOSLAŤ -->
-                    <div class="form-submit text-center">
-                        <button type="submit" class="btn btn-banner-cta lang-hu">Vásárlási igény elküldése</button>
-                        <button type="submit" class="btn btn-banner-cta lang-sk" style="display: none;">Odoslať požiadavku</button>
-                    </div>
-
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Elérhetőségek / Térkép -->
-    <section id="info" class="info-section">
-        <div class="container info-grid">
-            <div class="info-details">
-                <span class="section-tag lang-hu">Kapcsolat</span>
-                <span class="section-tag lang-sk" style="display:none;">Kontakt</span>
-                <h2 class="lang-hu">TALÁLJ MEG MINKET</h2>
-                <h2 class="lang-sk" style="display:none;">KDE NÁS NÁJDETE</h2>
-
-                <ul class="contact-list">
-                    <li>
-                        <strong><span class="lang-hu">CÍM:</span><span class="lang-sk"
-                                style="display:none;">ADRESA:</span></strong>
-                        Športová 3344/28D, 929 01 Dunajská Streda (Dunaszerdahely)
+                <ul class="pricing-list">
+                    <li class="pricing-item">
+                        <span class="pricing-name">Napi belépő</span>
+                        <span class="pricing-price">4,80€</span>
                     </li>
-                    <li>
-                        <strong><span class="lang-hu">TELEFONSZÁM:</span><span class="lang-sk"
-                                style="display:none;">TELEFÓN:</span></strong>
-                        <a href="tel:0948438343" class="phone-link">0948 438 343</a>
-                    </li>
-                    <li>
-                        <strong><span class="lang-hu">NYITVATARTÁS:</span><span class="lang-sk"
-                                style="display:none;">OTVÁRACIE HODINY:</span></strong>
-                        <span class="lang-hu">Hétfő - Vasárnap: 06:00 - 22:00</span>
-                        <span class="lang-sk" style="display:none;">Pondelok - Nedeľa: 06:00 - 22:00</span>
+                    <li class="pricing-item">
+                        <span class="pricing-name">Diák belépő</span>
+                        <span class="pricing-price">3,80€</span>
                     </li>
                 </ul>
             </div>
 
-            <div class="map-container">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3701.9384014028597!2d17.619927077085492!3d48.00275756053664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b77df854a6663%3A0xd6eec8a899c22254!2sNova%20Fitness!5e1!3m2!1shu!2ssk!4v1784185772664!5m2!1shu!2ssk"
-                    width="100%" height="350"
-                    style="border:0; border-radius: 8px; filter: grayscale(1) invert(0.95) contrast(1.2);"
-                    allowfullscreen="" loading="lazy">
-                </iframe>
+            <!-- 2. Kártya: Összeg alapú bérletek -->
+            <div class="pricing-card highlighted">
+                <div class="pricing-card-header">
+                    <span class="badge-popular">Legnépszerűbb</span>
+                    <h3 class="pricing-card-title">Összeg alapú bérletek</h3>
+                    <p class="pricing-card-desc">Rugalmas egyenleg feltöltés extra kedvezménnyel</p>
+                </div>
+                <ul class="pricing-list">
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">45€ kártya</span>
+                            <span class="pricing-note">a napi belépő árából</span>
+                        </div>
+                        <span class="pricing-discount">-5%</span>
+                    </li>
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">60€ kártya</span>
+                            <span class="pricing-note">a napi belépő árából</span>
+                        </div>
+                        <span class="pricing-discount">-7%</span>
+                    </li>
+                    <li class="pricing-item">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">100€ kártya</span>
+                            <span class="pricing-note">a napi belépő árából</span>
+                        </div>
+                        <span class="pricing-discount">-10%</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3. Kártya: Időalapú bérlet -->
+            <div class="pricing-card">
+                <div class="pricing-card-header">
+                    <h3 class="pricing-card-title">Időalapú bérlet</h3>
+                    <p class="pricing-card-desc">Rendszeres, korlátlan edzéshez</p>
+                </div>
+                <ul class="pricing-list">
+                    <li class="pricing-item time-based">
+                        <div class="pricing-name-block">
+                            <span class="pricing-name">Havi bérlet</span>
+                            <span class="pricing-subtext">Vásárlástól számítva 30 napig érvényes</span>
+                        </div>
+                        <span class="pricing-price">55€</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+        <div class="gallery-header">
+            <span class="team-sub">Galéria</span>
+            <h2 class="team-title">Nézz körül nálunk</h2>
+        </div>
+
+        <!-- Rácsos szerkezet - Cseréld ki a src linkeket a saját képeidre -->
+        <div class="gallery-grid animate-on-scroll">
+            <div class="gallery-item" data-index="0">
+                <img src="images/IMG_0148.webp" width="1024" height="684" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="images/IMG_0151.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="images/IMG_0154.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="images/IMG_0157.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="4">
+                <img src="images/IMG_0160.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="5">
+                <img src="images/IMG_0163.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="6">
+                <img src="images/IMG_0172.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="7">
+                <img src="images/IMG_0175.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="8">
+                <img src="images/IMG_0178.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="9">
+                <img src="images/IMG_0187.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="10">
+                <img src="images/IMG_0184.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
+            </div>
+            <div class="gallery-item" data-index="11">
+                <img src="images/IMG_0193.webp" width="1024" height="683" alt="Nova fitness Dunaszerdahely">
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container text-center">
-            <p>&copy; 2026 Nova Fitness. All rights reserved. Created for Shoper.hu partner.</p>
+    <!-- Lightbox Szerkezet -->
+    <div id="galleryLightbox" class="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-btn btn-close" id="closeLightbox">&times;</button>
+            <button class="lightbox-btn btn-prev" id="prevLightbox">&#10094;</button>
+            
+            <img src="" alt="" class="lightbox-img" id="lightboxImg">
+            
+            <button class="lightbox-btn btn-next" id="nextLightbox">&#10095;</button>
         </div>
-    </footer>
+    </div>
+    
+    <!-- --- Virtuális Séta Szekció --- -->
+<section id="virtual-tour" class="virtual-tour">
+    <div class="tour-container animate-on-scroll">
+        <span class="tour-sub">Ismerd meg a termet közelebbről</span>
+        <h2 class="tour-title">Virtuális Séta</h2>
+        
+        <div class="map-wrapper">
+            <!-- Cseréld le az alábbi iframe src linkjét a saját Google Street View / 3D séta kódodra -->
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!4v1784589596010!6m8!1m7!1sCAoSHENJQUJJaENCXy1WX2U3Wjc1NnNRbnFVSWFTNGw.!2m2!1d48.00275859551991!2d17.6226444954859!3f269.8204064730864!4f-4.170218515474701!5f0.7820865974627469"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- --- Kapcsolat Szekció --- -->
+<section id="contact" class="contact">
+    <div class="contact-container animate-on-scroll">
+        <div class="contact-grid">
+            
+            <!-- Bal oldal: Elérhetőségek és Nyitvatartás -->
+            <div class="contact-info">
+    <span class="contact-sub">Keress minket bizalommal</span>
+    <h2 class="contact-title">Kapcsolat</h2>
+    
+    <div class="contact-items">
+        <!-- Helyszín -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Címünk</h3>
+                <p>Sport utca 3344/28D, 929 01 Dunaszerdahely</p>
+            </div>
+        </div>
+        
+        <!-- Telefon -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Telefon</h3>
+                <p><a href="tel:+4210948438343">+421 0948 438 343</a></p>
+            </div>
+        </div>
+        
+        <!-- E-mail -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>E-mail</h3>
+                <p><a href="mailto:info@novafitness.sk">info@novafitness.sk</a></p>
+            </div>
+        </div>
+        
+        <!-- Nyitvatartás -->
+        <div class="contact-item">
+            <div class="contact-item-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <div class="contact-item-text">
+                <h3>Nyitvatartás</h3>
+                <p>Hétfő - Péntek: 06:00 - 21:00<br>Szombat - Vasárnap: 09:00 - 18:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+            
+            <!-- Jobb oldal: Google Térkép Beágyazás -->
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2669.5668472087723!2d17.61992707617458!3d48.00275756053777!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476b77df854a6663%3A0xd6eec8a899c22254!2sNova%20Fitness!5e0!3m2!1shu!2ssk!4v1784578060044!5m2!1shu!2ssk"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- --- Lábléc (Footer) Szekció --- -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-grid">
+            
+            <!-- 1. Oszlop: Brand és rövid bemutatkozás -->
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <img src="images/logo.png" alt="Nova Fitness logo" class="logo-img">
+                    <!-- <span class="logo-nova">nova</span><span class="logo-fitness">fitness</span> -->
+                </a>
+                <p class="footer-text">
+                    Inspiráló környezet, prémium eszközpark és szakértő edzői támogatás Dunaszerdahely szívében. Hozzuk ki belőled a maximumot!
+                </p>
+            </div>
+
+            <!-- 2. Oszlop: Gyorslinkek / Navigáció -->
+            <div class="footer-links">
+                <h3>Navigáció</h3>
+                <ul>
+                    <li><a href="#about">RÓLUNK</a></li>
+                    <li><a href="#szolgaltatasok">SZOLGÁLTATÁSOK</a></li>
+                    <li><a href="#team">EDZŐINK</a></li>
+                    <li><a href="#programs">ZÓNÁK</a></li>
+                    <li><a href="#pricing">ÁRAK</a></li>
+                    <li><a href="#gallery">GALÉRIA</a></li>
+                    <li><a href="#contact">KAPCSOLAT</a></li>
+                </ul>
+            </div>
+
+            <!-- 3. Oszlop: Közösségi média -->
+            <div class="footer-social">
+                <h3>Kövess minket</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Facebook">FB</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                    <a href="#" class="social-icon" aria-label="YouTube">YT</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Alsó sáv: Copyright információ az automata dátummal -->
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Nova Fitness. Minden jog fenntartva.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal a kapcsolatfelvételhez -->
+<div id="contactModal" class="custom-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-wrapper">
+        <button class="modal-close-btn" id="closeModalBtn" aria-label="Zatvoriť okno">&times;</button>
+        <div class="modal-header">
+            <h3>Küldj nekünk üzenetet</h3>
+            <p>Kérdésed van, vagy bérletet vennél? Üzenj nekünk, és hamarosan felvesszük veled a kapcsolatot.</p>
+        </div>
+        <!-- Formspree űrlap AJAX kezeléssel -->
+        <form id="modalContactForm" action="https://formspree.io/f/IDE_ILLESZD_A_LINKET" method="POST" class="modal-form">
+            <div class="form-group">
+                <label for="modal-name">Név</label>
+                <input type="text" id="modal-name" name="name" required placeholder="">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-phone">Telefonszám</label>
+                <input type="tel" id="modal-phone" name="phone" required placeholder="">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-email">E-mail cím</label>
+                <input type="email" id="modal-email" name="email" required placeholder="">
+            </div>
+            
+            <div class="form-group">
+                <label for="modal-message">Üzenet</label>
+                <textarea id="modal-message" name="message" rows="4" required placeholder=""></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">Üzenet küldése</button>
+        </form>
+    </div>
+</div>
+
+<!-- Sikeres küldés Pop-up (Success Alert) -->
+<div id="successPopup" class="success-popup">
+    <div class="success-popup-content">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </div>
+        <div class="success-text">
+            <h4>Az üzenet sikeresen megérkezett!</h4>
+            <p>Munkatársunk hamarosan felveszi Veled a kapcsolatot.</p>
+        </div>
+        <button class="success-close-btn" id="closeSuccessBtn">&times;</button>
+    </div>
+</div>
 
     <script src="script.js"></script>
 </body>
-
 </html>
